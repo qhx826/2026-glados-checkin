@@ -223,7 +223,8 @@ def main():
     
     results = []
     success_cnt = 0
-    
+    real_failure = False
+
     for i, cookie in enumerate(cookies, 1):
         g = GLaDOS(cookie)
         
@@ -241,7 +242,11 @@ def main():
         status_icon = "✅" if "Checkin" in msg else "⚠️"
         log(f"用户: {g.email} | 积分: {g.points} | 天数: {g.left_days} | 结果: {msg}")
         
-        if "Checkin" in msg: success_cnt += 1
+        if "Checkin" in msg:
+            success_cnt += 1
+        elif "logged" not in msg.lower() and "already" not in msg.lower():
+            # 既没签上、也不是“今天已签过”：是真的失败了
+            real_failure = True
         
         # 4. Result Formatting
         results.append(f"""
@@ -271,6 +276,12 @@ def main():
         content = "".join(results)
         content += f"<br><small>时间: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}</small>"
         pushplus(ptoken, title, content)
+
+    # 失败要大声说出来：让 workflow 的 Retry on Failure 步骤触发，
+    # 失败也从 Actions 列表上看得见，不再静默“成功”
+    if real_failure:
+        log("❌ 本次签到未完成（既没签上、也不是已签过），退出码 1 触发 workflow 重试")
+        sys.exit(1)
 
 if __name__ == '__main__':
     main()
