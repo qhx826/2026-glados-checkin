@@ -16,9 +16,13 @@
   3) POST /api/user/checkin body: { token:<hostname>, nonce, proof }
      proof = SHA256_HEX(nonce + "." + "glados-observe-v1")
   缺 nonce/proof 的裸请求服务端仍返回 code:0，但只给 Base 档保底积分。
+
+2026-12-03 改动：请求改走 curl（Cloudflare 会掐 GitHub runner 上 Python
+requests/urllib 的连接，curl 不受影响；glados_check.py 同款做法），
+签到失败自动重试 3 次（间隔 60s），每次失败打印 HTTP 状态码和返回片段。
 """
 
-import requests
+import subprocess
 import json
 import os
 import sys
@@ -65,6 +69,10 @@ HEADERS = {
 }
 
 PROOF_SALT = 'glados-observe-v1'
+
+# 2026-12-03：CF 掐 runner 的 Python 连接是间歇性的，单次失败不再直接判死刑
+MAX_ATTEMPTS = 3      # 每次签到最多尝试次数
+RETRY_DELAY = 60      # 两次尝试之间等待秒数
 
 # ================= 工具函数 =================
 
@@ -118,24 +126,40 @@ class GLaDOS:
         self.plan = "?"
         
     def req_domain(self, domain, method, path, data=None):
-        """向指定域名发一次请求"""
+        """向指定域名发一次请求（走 curl：CF 会掐 Python 的连接，curl 不受影响）"""
+        url = f"{domain}{path}"
+        cmd = ["curl", "-s", "-w", "\n%{http_code}", "--max-time", "15",
+               "--retry", "1", "--retry-delay", "5"]
+        for k, v in HEADERS.items():
+            cmd += ["-H", f"{k}: {v}"]
+        cmd += ["-H", f"Cookie: {self.cookie}",
+                "-H", f"Origin: {domain}",
+                "-H", f"Referer: {domain}/console/checkin"]
+        if method == 'POST':
+            cmd += ["-X", "POST", "-d", json.dumps(data or {})]
+        cmd.append(url)
         try:
-            url = f"{domain}{path}"
-            h = HEADERS.copy()
-            h['Cookie'] = self.cookie
-            h['Origin'] = domain
-            h['Referer'] = f"{domain}/console/checkin"
-            
-            if method == 'GET':
-                resp = requests.get(url, headers=h, timeout=10)
-            else:
-                resp = requests.post(url, headers=h, json=data, timeout=10)
-            
-            if resp.status_code == 200:
-                return resp.json()
+            r = subprocess.run(cmd, capture_output=True, text=True, timeout=30)
         except Exception as e:
-            log(f"⚠️ {domain} 请求失败: {e}")
-        return None
+            log(f"⚠️ {domain} curl 执行失败: {e}")
+            return None
+        if r.returncode != 0:
+            log(f"⚠️ {domain} curl 退出码 {r.returncode}，stderr: {(r.stderr or '').strip()[:200]}")
+            return None
+        parts = (r.stdout or "").rsplit("\n", 1)
+        body = parts[0] if len(parts) == 2 else (r.stdout or "")
+        try:
+            status = int(parts[1].strip()) if len(parts) == 2 else 0
+        except ValueError:
+            status = 0
+        if status != 200:
+            log(f"⚠️ {domain} HTTP {status}，返回片段: {body[:200]}")
+            return None
+        try:
+            return json.loads(body)
+        except Exception as e:
+            log(f"⚠️ {domain} 返回不是 JSON ({e})，片段: {body[:200]}")
+            return None
 
     def req(self, method, path, data=None):
         """带自动域名切换的请求"""
@@ -192,6 +216,8 @@ class GLaDOS:
         # 1. 取挑战
         ch = self.req('GET', '/api/user/checkin/challenge')
         if ch and ch.get('code') == 0 and ch.get('nonce'):
+            if ch.get('turnstile'):
+                log("ℹ️ 挑战接口带 turnstile 字段（服务端可能对可疑 IP 加验证）")
             nonce = str(ch['nonce'])
             domain = self.domain  # 挑战成功的域名，签到必须同域
             host = domain.replace('https://', '').replace('http://', '')
@@ -210,10 +236,16 @@ class GLaDOS:
 def pushplus(token, title, content):
     if not token: return
     try:
-        url = "http://www.pushplus.plus/send"
-        requests.get(url, params={'token': token, 'title': title, 'content': content, 'template': 'html'}, timeout=5)
-        log("✅ PushPlus 推送成功")
-    except:
+        import urllib.parse
+        qs = urllib.parse.urlencode({'token': token, 'title': title, 'content': content, 'template': 'html'})
+        r = subprocess.run(["curl", "-s", "--max-time", "10",
+                            f"http://www.pushplus.plus/send?{qs}"],
+                           capture_output=True, text=True, timeout=15)
+        if r.returncode == 0:
+            log("✅ PushPlus 推送成功")
+        else:
+            log("❌ PushPlus 推送失败")
+    except Exception:
         log("❌ PushPlus 推送失败")
 
 def main():
@@ -228,9 +260,17 @@ def main():
     for i, cookie in enumerate(cookies, 1):
         g = GLaDOS(cookie)
         
-        # 1. Checkin
-        res = g.checkin()
-        msg = res.get('message', 'Failure') if res else "Network Error"
+        # 1. Checkin（失败自动重试：CF 掐连接是间歇性的，换个时间点常能过）
+        res = None
+        msg = "Network Error"
+        for attempt in range(1, MAX_ATTEMPTS + 1):
+            res = g.checkin()
+            msg = res.get('message', 'Failure') if res else "Network Error"
+            if res and ("Checkin" in msg or "logged" in msg.lower() or "already" in msg.lower()):
+                break
+            if attempt < MAX_ATTEMPTS:
+                log(f"第 {attempt} 次签到未果（{msg}），{RETRY_DELAY}s 后重试")
+                time.sleep(RETRY_DELAY)
         if res and res.get('code') == 4:
             log("❌ 设备校验不通过（device-mismatch）：脚本 UA 与登录浏览器不一致，需把 GLADOS_UA 换成登录浏览器的 UA")
         
