@@ -1,11 +1,11 @@
 {
   "fortune": {
-    "date": "2026-12-06",
+    "date": "2026-12-07",
     "level": "吉",
     "lucky_color": "青绿",
     "lucky_number": "3、8",
-    "score": 80,
-    "suit": "拓展人脉"
+    "score": 82,
+    "suit": "处理账目"
   },
   "lottery": {
     "draw": "明天 21:15 开奖",
@@ -19,7 +19,7 @@
     ],
     "recommended": "07 13 16 22 28 33 +08"
   },
-  "lunar": "十月廿八",
+  "lunar": "十月廿九",
   "pt": {
     "date": "2026-11-27",
     "detail": "注册满1年，Aither证明",
@@ -58,11 +58,11 @@
       "title": "FileList满一年"
     }
   ],
-  "solar_term": "小雪",
-  "tokens": "Token 剩 309亿 · 周限额 剩 36% · 12月10日重置",
-  "updated": "2026-12-07T05:15:00+08:00",
+  "solar_term": "大雪",
+  "tokens": "Token 剩 309亿 · 周限额 剩 35% · 12月10日重置",
+  "updated": "2026-12-07T08:48:44+08:00",
   "weather": {
-    "detail": "14℃ 体感13.4° · 霾 · AQI 110 轻度污染",
+    "detail": "15℃ 体感13.1° · 霾 · AQI 102 轻度污染",
     "title": "今日天气"
   }
 }
