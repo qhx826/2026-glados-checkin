@@ -1,1 +1,119 @@
-ewogICJmb3J0dW5lIjogewogICAgImRhdGUiOiAiMjAyNi0xMi0wOCIsCiAgICAibGV2ZWwiOiAi5bmzIiwKICAgICJsdWNreV9jb2xvciI6ICLpnZLnu78iLAogICAgImx1Y2t5X251bWJlciI6ICIz44CBOCIsCiAgICAic2NvcmUiOiA2NCwKICAgICJzdWl0IjogIuaUu+WdmuWFi+maviIKICB9LAogICJsb3R0ZXJ5IjogewogICAgImRyYXciOiAi5LuK5pmaIDIxOjE1IOW8gOWlliIsCiAgICAiaXNzdWUiOiAiMTQx5pyfIiwKICAgICJwaWNrcyI6IFsKICAgICAgIjAyIDA5IDEwIDIzIDI4IDMwICsxMiIsCiAgICAgICIwMyAxMSAxOCAyMSAyMiAyNiArMTEiLAogICAgICAiMDkgMTIgMTMgMjEgMjUgMzAgKzAyIiwKICAgICAgIjA3IDEwIDE0IDE3IDE5IDMyICswMSIsCiAgICAgICIwNyAxMyAxNiAyMiAyOCAzMyArMDgiCiAgICBdLAogICAgInJlY29tbWVuZGVkIjogIjA3IDEzIDE2IDIyIDI4IDMzICswOCIsCiAgICAicmVzdWx0IjogewogICAgICAiYmx1ZSI6ICIwMSIsCiAgICAgICJpc3N1ZSI6ICIxNDHmnJ8iLAogICAgICAicmVkIjogIjEwIDE1IDIwIDI4IDMyIDMzIgogICAgfQogIH0sCiAgImx1bmFyIjogIuWNgeaciOS4ieWNgSIsCiAgInB0IjogewogICAgImRhdGUiOiAiMjAyNi0xMS0yNyIsCiAgICAiZGV0YWlsIjogIuazqOWGjOa7oTHlubTvvIxBaXRoZXLor4HmmI4iLAogICAgInRpbWUiOiAiMTHmnIgyN+aXpSIsCiAgICAidGl0bGUiOiAiRmlsZUxpc3Tmu6HkuIDlubQiCiAgfSwKICAicmVtaW5kZXJzIjogWwogICAgewogICAgICAiZGV0YWlsIjogIumHjeW6huS4reW/g+WfjuWMuuWkqeawlCvnqb/ooaMr6LeR6L2m5o+Q6YaSIiwKICAgICAgInRpbWUiOiAi5q+P5aSpIDA4OjQ4IiwKICAgICAgInRpdGxlIjogIuS7iuaXpeWkqeawlCIKICAgIH0sCiAgICB7CiAgICAgICJkZXRhaWwiOiAi5ZGo5pel5byA5aWW77yMNeazqMKlMTAiLAogICAgICAidGltZSI6ICIxMeaciDIy5pelIDE4OjQ4IiwKICAgICAgInRpdGxlIjogIuWPjOiJsueQg+esrDEzNOacn+mihOa1iyIKICAgIH0sCiAgICB7CiAgICAgICJkZXRhaWwiOiAiMTM05pyf5byA5aWW77yM6YCQ5rOo5oql5aWWIiwKICAgICAgInRpbWUiOiAiMTHmnIgyMuaXpSAyMTo0OCIsCiAgICAgICJ0aXRsZSI6ICLlj4zoibLnkIPlvIDlpZblr7nlpZYiCiAgICB9LAogICAgewogICAgICAiZGV0YWlsIjogInFoeGZseemCrueusemHjee7keajgOafpSIsCiAgICAgICJ0aW1lIjogIjEx5pyIMTTml6UgMDk6MzAiLAogICAgICAidGl0bGUiOiAi6YKu566x6YeN57uR5o+Q6YaSIgogICAgfSwKICAgIHsKICAgICAgImRldGFpbCI6ICI1MTJH5riv54mIIEhLJDQsODAw5Lul5LiL5Y+v6ICD6JmRIiwKICAgICAgInRpbWUiOiAi5b6F5a6aIiwKICAgICAgInRpdGxlIjogIjE1UE3kuozmiYsiCiAgICB9LAogICAgewogICAgICAiZGV0YWlsIjogIuazqOWGjOa7oTHlubTvvIxBaXRoZXLor4HmmI4iLAogICAgICAidGltZSI6ICIxMeaciDI35pelIiwKICAgICAgInRpdGxlIjogIkZpbGVMaXN05ruh5LiA5bm0IgogICAgfQogIF0sCiAgInNvbGFyX3Rlcm0iOiAi5aSn6ZuqIiwKICAidG9rZW5zIjogIlRva2VuIOWJqSAzMDnkur8gwrcg5ZGo6ZmQ6aKdIOWJqSAwJSDCtyAxMuaciDEw5pel6YeN572uIiwKICAidXBkYXRlZCI6ICIyMDI2LTEyLTA4VDIxOjI5OjUzKzA4OjAwIiwKICAid2VhdGhlciI6IHsKICAgICJkZXRhaWwiOiAiMTDihIMg5L2T5oSfOC41wrAgwrcg6Zi05peg6ZuoIMK3IEFRSSAyMSDkvJgiLAogICAgInRpdGxlIjogIuS7iuaXpeWkqeawlCIKICB9Cn0=
+{
+  "fortune": {
+    "date": "2026-12-08",
+    "level": "平",
+    "lucky_color": "青绿",
+    "lucky_number": "3、8",
+    "score": 64,
+    "suit": "攻坚克难"
+  },
+  "lottery": {
+    "draw": "2026-12-08 21:15 已开奖",
+    "issue": "141期",
+    "picks": [
+      "02 09 10 23 28 30 +12",
+      "03 11 18 21 22 26 +11",
+      "09 12 13 21 25 30 +02",
+      "07 10 14 17 19 32 +01",
+      "07 13 16 22 28 33 +08"
+    ],
+    "recommended": "07 13 16 22 28 33 +08",
+    "result": {
+      "issue": "141期",
+      "draw": "2026-12-08 21:15",
+      "red": "10 15 20 28 32 33",
+      "blue": "01",
+      "tickets": [
+        {
+          "n": 1,
+          "pick": "02 09 10 23 28 30 +12",
+          "red_hit": 2,
+          "blue_hit": false,
+          "prize": "未中",
+          "amount": 0
+        },
+        {
+          "n": 2,
+          "pick": "03 11 18 21 22 26 +11",
+          "red_hit": 0,
+          "blue_hit": false,
+          "prize": "未中",
+          "amount": 0
+        },
+        {
+          "n": 3,
+          "pick": "09 12 13 21 25 30 +02",
+          "red_hit": 0,
+          "blue_hit": false,
+          "prize": "未中",
+          "amount": 0
+        },
+        {
+          "n": 4,
+          "pick": "07 10 14 17 19 32 +01",
+          "red_hit": 2,
+          "blue_hit": true,
+          "prize": "六等奖",
+          "amount": 5
+        },
+        {
+          "n": 5,
+          "pick": "07 13 16 22 28 33 +08",
+          "red_hit": 2,
+          "blue_hit": false,
+          "prize": "未中",
+          "amount": 0
+        }
+      ],
+      "total": 5,
+      "purchased": false,
+      "note": "141期未购买"
+    }
+  },
+  "lunar": "十月三十",
+  "pt": {
+    "date": "2026-11-27",
+    "detail": "注册满1年，Aither证明",
+    "time": "11月27日",
+    "title": "FileList满一年"
+  },
+  "reminders": [
+    {
+      "detail": "重庆中心城区天气+穿衣+跑车提醒",
+      "time": "每天 08:48",
+      "title": "今日天气"
+    },
+    {
+      "detail": "周日开奖，5注¥10",
+      "time": "11月22日 18:48",
+      "title": "双色球第134期预测"
+    },
+    {
+      "detail": "134期开奖，逐注报奖",
+      "time": "11月22日 21:48",
+      "title": "双色球开奖对奖"
+    },
+    {
+      "detail": "qhxfly邮箱重绑检查",
+      "time": "11月14日 09:30",
+      "title": "邮箱重绑提醒"
+    },
+    {
+      "detail": "512G港版 HK$4,800以下可考虑",
+      "time": "待定",
+      "title": "15PM二手"
+    },
+    {
+      "detail": "注册满1年，Aither证明",
+      "time": "11月27日",
+      "title": "FileList满一年"
+    }
+  ],
+  "solar_term": "大雪",
+  "tokens": "Token 剩 309亿 · 周限额 剩 0% · 12月10日重置",
+  "updated": "2026-12-08T21:30:37+08:00",
+  "weather": {
+    "detail": "10℃ 体感8.5° · 阴无雨 · AQI 21 优",
+    "title": "今日天气"
+  }
+}
