@@ -1,11 +1,11 @@
 {
   "fortune": {
-    "date": "2026-12-08",
-    "level": "平",
+    "date": "2026-12-09",
+    "level": "吉",
     "lucky_color": "青绿",
     "lucky_number": "3、8",
-    "score": 64,
-    "suit": "攻坚克难"
+    "score": 76,
+    "suit": "签约办事"
   },
   "lottery": {
     "draw": "2026-12-08 21:15 已开奖",
@@ -19,58 +19,58 @@
     ],
     "recommended": "07 13 16 22 28 33 +08",
     "result": {
-      "issue": "141期",
-      "draw": "2026-12-08 21:15",
-      "red": "10 15 20 28 32 33",
       "blue": "01",
+      "draw": "2026-12-08 21:15",
+      "issue": "141期",
+      "note": "141期未购买",
+      "purchased": false,
+      "red": "10 15 20 28 32 33",
       "tickets": [
         {
+          "amount": 0,
+          "blue_hit": false,
           "n": 1,
           "pick": "02 09 10 23 28 30 +12",
-          "red_hit": 2,
-          "blue_hit": false,
           "prize": "未中",
-          "amount": 0
+          "red_hit": 2
         },
         {
+          "amount": 0,
+          "blue_hit": false,
           "n": 2,
           "pick": "03 11 18 21 22 26 +11",
-          "red_hit": 0,
-          "blue_hit": false,
           "prize": "未中",
-          "amount": 0
+          "red_hit": 0
         },
         {
+          "amount": 0,
+          "blue_hit": false,
           "n": 3,
           "pick": "09 12 13 21 25 30 +02",
-          "red_hit": 0,
-          "blue_hit": false,
           "prize": "未中",
-          "amount": 0
+          "red_hit": 0
         },
         {
+          "amount": 5,
+          "blue_hit": true,
           "n": 4,
           "pick": "07 10 14 17 19 32 +01",
-          "red_hit": 2,
-          "blue_hit": true,
           "prize": "六等奖",
-          "amount": 5
+          "red_hit": 2
         },
         {
+          "amount": 0,
+          "blue_hit": false,
           "n": 5,
           "pick": "07 13 16 22 28 33 +08",
-          "red_hit": 2,
-          "blue_hit": false,
           "prize": "未中",
-          "amount": 0
+          "red_hit": 2
         }
       ],
-      "total": 5,
-      "purchased": false,
-      "note": "141期未购买"
+      "total": 5
     }
   },
-  "lunar": "十月三十",
+  "lunar": "十一月初一",
   "pt": {
     "date": "2026-11-27",
     "detail": "注册满1年，Aither证明",
@@ -111,9 +111,9 @@
   ],
   "solar_term": "大雪",
   "tokens": "Token 剩 309亿 · 周限额 剩 0% · 12月10日重置",
-  "updated": "2026-12-08T21:30:37+08:00",
+  "updated": "2026-12-09T08:48:28+08:00",
   "weather": {
-    "detail": "10℃ 体感8.5° · 阴无雨 · AQI 21 优",
+    "detail": "10℃ 体感7.9° · 阴无雨 · AQI 18 优",
     "title": "今日天气"
   }
 }
