@@ -28,8 +28,10 @@
     "pt": {
         "date": "2026-12-24",
         "detail": "注册满1年",
+        "sites": ["seedpool", "nCore"],
         "time": "12月24日",
-        "title": "seedpool满一年"
+        "title": "seedpool · nCore满一年",
+        "years": 1
     },
     "reminders": [
         {
@@ -65,7 +67,7 @@
     ],
     "solar_term": "冬至",
     "tokens": "Token 剩 309亿 · 周限额 剩 34% · 12月24日重置",
-    "updated": "2026-12-23T12:20:50+08:00",
+    "updated": "2026-12-23T12:22:05+08:00",
     "weather": {
         "detail": "8℃ 体感5.6° · 霾 · AQI 68 良",
         "title": "今日天气"
